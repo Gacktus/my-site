@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My New Website</title>
+  <meta name="description" content="A clean, responsive starter website." />
+  <meta name="author" content="Your Name" />
+  <meta property="og:title" content="My New Website" />
+  <meta property="og:description" content="A clean, responsive starter website." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/og-image.png" />
+  <link rel="icon" href="/favicon.ico" />
+  <style>
+    :root{--bg:#0b0c10;--card:#111218;--text:#e8e8e8;--muted:#aeb0b4;--brand:#5bbad5;--accent:#ffd166}
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;background:var(--bg);color:var(--text)}
+    a{color:var(--brand);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:1050px;margin:0 auto;padding:24px}
+    header{position:sticky;top:0;background:rgba(11,12,16,.8);backdrop-filter:saturate(120%) blur(8px);border-bottom:1px solid #222}
+    .nav{display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:10px;align-items:center;font-weight:700}
+    .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+    .nav a{margin-left:18px;color:var(--text)}
+    .nav a.muted{color:var(--muted)}
+    .hero{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center;padding:60px 0}
+    .hero h1{font-size:clamp(28px,4vw,44px);margin:0 0 10px}
+    .hero p{color:var(--muted);margin:0 0 20px}
+    .btn{display:inline-block;padding:10px 16px;border-radius:14px;background:var(--brand);color:#0b0c10;font-weight:700}
+    .btn.alt{background:#222;color:var(--text);border:1px solid #333}
+    .card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--card);border:1px solid #222;border-radius:16px;padding:18px}
+    .card h3{margin:0 0 6px;font-size:18px}
+    .card p{margin:0;color:var(--muted)}
+    .cta{margin:60px 0;background:linear-gradient(135deg,#151a22,#0f1116);border:1px solid #222;border-radius:18px;padding:24px}
+    form{display:grid;gap:12px}
+    input,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #333;background:#0c0e14;color:var(--text)}
+    input::placeholder,textarea::placeholder{color:#6f7785}
+    footer{padding:40px 0;border-top:1px solid #222;color:var(--muted)}
+    .row{display:flex;gap:12px;flex-wrap:wrap}
+    .spacer{height:24px}
+    @media (max-width:900px){.hero{grid-template-columns:1fr}.card-grid{grid-template-columns:1fr}}
+    /* light mode */
+    .light{--bg:#f7f7f8;--card:#ffffff;--text:#0e1116;--muted:#5a5f69;--brand:#0ea5e9;--accent:#f59e0b}
+    .toggle{border:1px solid #333;background:#14161d;color:var(--text);padding:8px 12px;border-radius:12px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="dot"></span> <span>My New Website</span></div>
+      <nav>
+        <a href="#features" class="muted">Features</a>
+        <a href="#about" class="muted">About</a>
+        <a href="#contact" class="muted">Contact</a>
+        <button class="toggle" id="themeToggle" aria-label="Toggle theme">Toggle theme</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Ship a clean, fast site without the drama.</h1>
+        <p>Drop this file on a host and you have a responsive site with sane defaults: SEO tags, Open Graph, dark/light theme, and a contact form.</p>
+        <div class="row">
+          <a class="btn" href="#contact">Contact me</a>
+          <a class="btn alt" href="#features">See features</a>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <h3>Quick Start</h3>
+          <p>1) Edit text. 2) Replace images. 3) Deploy. That’s it.</p>
+        </div>
+        <div class="spacer"></div>
+        <div class="card">
+          <h3>Why this template?</h3>
+          <p>No build tools. Just one HTML file you can host anywhere.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="card-grid">
+      <article class="card">
+        <h3>Responsive</h3>
+        <p>Looks good on phones, tablets, and desktops.</p>
+      </article>
+      <article class="card">
+        <h3>Accessible</h3>
+        <p>Semantic HTML, labeled controls, decent contrast.</p>
+      </article>
+      <article class="card">
+        <h3>Ready to extend</h3>
+        <p>Add pages, swap styles, or plug in a framework later.</p>
+      </article>
+    </section>
+
+    <section id="about" class="spacer"></section>
+    <section class="card">
+      <h2>About</h2>
+      <p>Write a short, honest paragraph about who you are and what this site is for. Keep it human.</p>
+    </section>
+
+    <section id="contact" class="spacer"></section>
+    <section class="cta">
+      <h2>Contact</h2>
+      <p>Wire this form to a service like Formspree or your own backend.</p>
+      <form action="https://formspree.io/f/your-id" method="POST">
+        <label>
+          <span>Name</span>
+          <input name="name" autocomplete="name" required />
+        </label>
+        <label>
+          <span>Email</span>
+          <input type="email" name="email" autocomplete="email" required />
+        </label>
+        <label>
+          <span>Message</span>
+          <textarea name="message" rows="5" required placeholder="How can I help?"></textarea>
+        </label>
+        <button class="btn" type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <small>© <span id="year"></span> Your Name. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <script>
+    // Year stamp
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme toggle (persisted)
+    const root = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+    const saved = localStorage.getItem('theme');
+    if(saved === 'light'){ document.body.classList.add('light'); }
+    toggle.addEventListener('click', ()=>{
+      document.body.classList.toggle('light');
+      localStorage.setItem('theme', document.body.classList.contains('light') ? 'light' : 'dark');
+    });
+
+    // Basic form UX
+    const form = document.querySelector('form');
+    form.addEventListener('submit', (e)=>{
+      const btn = form.querySelector('button');
+      btn.disabled = true; btn.textContent = 'Sending…';
+      setTimeout(()=>{btn.disabled=false;btn.textContent='Send';}, 3000);
+    });
+  </script>
+</body>
+</html>
